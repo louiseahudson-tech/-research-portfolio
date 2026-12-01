@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Louisea M. Hudson — Research &amp; Innovation Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #111111;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* GATE */
+    #gate {
+      position: fixed;
+      inset: 0;
+      background: #0F1B2D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 2rem;
+    }
+
+    .gate-card { width: 100%; max-width: 400px; text-align: center; }
+
+    .gate-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 1.25rem;
+    }
+
+    .gate-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.6rem;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .gate-title {
+      font-size: 0.82rem;
+      color: #999999;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .gate-divider {
+      width: 36px;
+      height: 1px;
+      background: #C9A84C;
+      margin: 0 auto 2.25rem;
+    }
+
+    .gate-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #777777;
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+
+    #pw-input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      background: #162338;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 3px;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      text-align: center;
+      margin-bottom: 0.85rem;
+    }
+
+    #pw-input:focus { border-color: #C9A84C; }
+    #pw-input::placeholder { color: rgba(255,255,255,0.2); }
+
+    #gate-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: #C9A84C;
+      border: none;
+      border-radius: 3px;
+      color: #0F1B2D;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    #gate-btn:hover { opacity: 0.85; }
+
+    #gate-error {
+      font-size: 0.75rem;
+      color: #E07070;
+      margin-top: 0.75rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      min-height: 1rem;
+    }
+
+    #gate-error.show { opacity: 1; }
+
+    /* PORTFOLIO */
+    #portfolio { display: none; }
+    #portfolio.visible { display: block; }
+
+    /* NAV */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      background: #0F1B2D;
+      z-index: 100;
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      height: 52px;
+    }
+
+    .nav-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      text-decoration: none;
+      margin-right: auto;
+    }
+
+    .nav-link {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #AAAAAA;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: #C9A84C; }
+
+    /* BRAND STATEMENT SECTION */
+    .section-statement {
+      background-color: #0F1B2D;
+      padding: 5rem 2rem 4.5rem;
+    }
+
+    .statement-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 2rem;
+    }
+
+    .statement-text {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: #CCCCCC;
+      line-height: 1.9;
+    }
+
+    .statement-text .highlight {
+      color: #C9A84C;
+      font-weight: 400;
+    }
+
+
+    /* VALUE SECTION */
+    .section-value { padding: 4rem 2rem; background: #FFFFFF; }
+    .value-inner { max-width: 820px; margin: 0 auto; }
+    .value-inner .section-eyebrow { color: #8B6914; margin-bottom: 1rem; }
+    .value-lede { font-family: 'DM Serif Display', serif; font-size: clamp(1.4rem, 3vw, 1.85rem); line-height: 1.3; color: #111111; margin-bottom: 2.5rem; }
+    .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2rem 2.5rem; }
+    .value-item h3 { font-size: 1rem; font-weight: 600; color: #111111; margin-bottom: 0.5rem; }
+    .value-item p { font-size: 0.95rem; line-height: 1.75; color: #333333; }
+    .value-item .proof { display: block; margin-top: 0.6rem; font-size: 0.82rem; color: #8B6914; font-weight: 500; }
+
+    /* CASE STUDIES SECTION */
+    .section-cases {
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3.5rem 0 0;
+      border-bottom: 1px solid #DDDDDD;
+      padding-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: #111111;
+    }
+
+    .cases {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-bottom: 4rem;
+    }
+
+    .case {
+      border-bottom: 1px solid #DDDDDD;
+      padding: 3rem 0;
+    }
+
+    .case:last-child { border-bottom: none; }
+
+    .case-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .case-number {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8B6914;
+    }
+
+    .case-org {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #444444;
+    }
+
+    .case-years {
+      font-size: 0.72rem;
+      color: #666666;
+    }
+
+    .case-thesis {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      color: #111111;
+      line-height: 1.25;
+      margin-bottom: 1.5rem;
+    }
+
+    .case-toggle {
+      background: none;
+      border: 1px solid #CCCCCC;
+      border-radius: 3px;
+      color: #8B6914;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .case-toggle:hover { border-color: #8B6914; }
+
+    .toggle-icon {
+      display: inline-block;
+      transition: transform 0.3s;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .case-toggle.open .toggle-icon { transform: rotate(45deg); }
+
+    .case-body { display: none; }
+
+    .case-body.open {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .case-section { margin-bottom: 1.75rem; }
+
+    .case-section-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8B6914;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .case-section p {
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: #111111;
+    }
+
+    .case-section p + p { margin-top: 0.85rem; }
+
+    .case-section ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.5rem;
+    }
+
+    .case-section ul li {
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: #111111;
+      padding: 0.2rem 0 0.2rem 1.25rem;
+      position: relative;
+    }
+
+    .case-section ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.85rem;
+      width: 6px;
+      height: 1.5px;
+      background: #8B6914;
+    }
+
+    .demonstrates-box {
+      background: #F5F3EF;
+      border-left: 3px solid #C9A84C;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .demonstrates-box .case-section-label { margin-bottom: 0.6rem; }
+
+    .demonstrates-box p {
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: #111111;
+      font-style: italic;
+    }
+
+    /* BRANDS SECTION */
+    .section-brands {
+      background: #F5F3EF;
+      padding: 4rem 2rem;
+    }
+
+    .brands-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .brands-inner .section-eyebrow {
+      color: #8B6914;
+      margin-bottom: 2.5rem;
+    }
+
+    .brands-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem 3rem;
+      align-items: center;
+    }
+
+    .brand-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-item img {
+      height: 40px;
+      width: auto;
+      max-width: 100px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: opacity 0.2s, filter 0.2s;
+    }
+
+    .brand-item:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    .brand-name {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #666666;
+      text-transform: uppercase;
+    }
+
+    /* AWARDS SECTION */
+    .section-awards {
+      padding: 4rem 2rem;
+      background: #FFFFFF;
+    }
+
+    .awards-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .awards-inner .section-eyebrow {
+      color: #8B6914;
+      margin-bottom: 2.5rem;
+    }
+
+    .awards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .award-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    .award-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .award-year {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #8B6914;
+      min-width: 40px;
+      padding-top: 0.1rem;
+    }
+
+    .award-content {}
+
+    .award-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 0.2rem;
+    }
+
+    .award-desc {
+      font-size: 0.85rem;
+      color: #555555;
+      line-height: 1.6;
+    }
+
+    /* PODCAST SECTION */
+    .section-podcast {
+      background: #0F1B2D;
+      padding: 4rem 2rem;
+    }
+
+    .podcast-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .podcast-text .section-eyebrow {
+      color: #C9A84C;
+      margin-bottom: 1rem;
+    }
+
+    .podcast-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      color: #FFFFFF;
+      margin-bottom: 0.75rem;
+    }
+
+    .podcast-desc {
+      font-size: 0.9rem;
+      color: #AAAAAA;
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .podcast-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: #C9A84C;
+      color: #0F1B2D;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: opacity 0.2s;
+    }
+
+    .podcast-link:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: #0F1B2D;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.72rem;
+      color: #888888;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 600px) {
+      .section-statement { padding: 3.5rem 1.25rem 3rem; }
+      .section-cases { padding: 0 1.25rem; }
+      .section-brands { padding: 3rem 1.25rem; }
+      .section-awards { padding: 3rem 1.25rem; }
+      .section-podcast { padding: 3rem 1.25rem; }
+      .nav-inner { gap: 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .case-body { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- GATE -->
+<div id="gate">
+  <div class="gate-card">
+    <p class="gate-eyebrow">Research Portfolio</p>
+    <h1 class="gate-name">Louisea M. Hudson</h1>
+    <p class="gate-title">Research &amp; Innovation Leader<br>CPG + Tech</p>
+    <div class="gate-divider"></div>
+    <label class="gate-label" for="pw-input">Password required</label>
+    <input id="pw-input" type="password" placeholder="Enter password" autocomplete="off" />
+    <button id="gate-btn" onclick="checkPassword()">Enter Portfolio</button>
+    <p id="gate-error">Incorrect password. Please try again.</p>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio">
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="#statement" class="nav-name">Louisea M. Hudson</a>
+      <a href="#statement" class="nav-link">About</a>
+      <a href="#value" class="nav-link">Approach</a>
+      <a href="#cases" class="nav-link">Work</a>
+      <a href="#brands" class="nav-link">Brands</a>
+      <a href="#awards" class="nav-link">Awards</a>
+      <a href="#speaking" class="nav-link">Speaking</a>
+    </div>
+  </nav>
+
+  <!-- BRAND STATEMENT -->
+  <section id="statement" class="section-statement">
+    <div class="statement-inner">
+      <p class="section-eyebrow">Louisea M. Hudson</p>
+      <p class="statement-text">
+        I bring clarity to ambiguity. With nearly 15 years spanning Procter &amp; Gamble and Amazon, I lead research into spaces where nothing exists yet, no roadmap, no precedent, and return with decision-grade insight that shapes what gets built. I co-founded Tide evo as one of a 3-person team in P&amp;G's inaugural Entrepreneurial Division, combining generative research with a journey-centric view to turn a technology-first concept into a category-creating product. At Amazon's Devices, Energy and Sustainability New Initiatives team, I architected the organization's first end-to-end research practice from zero, serve on its leadership team as head of research owning the research roadmap and budget, built AI-powered tools that let anyone on the team design and run rigorous studies on their own, and pioneered a human-led, AI-assisted research approach where AI accelerates synthesis and scales execution while the researcher remains the expert who frames the questions, reads the signal, and turns findings into decisions. My signature is translation, cutting through complexity to surface what actually matters and tying every finding back to a decision. I scale myself, mechanize my craft, and elevate the standard of research everywhere I work. <span class="highlight">I am married to the objective. The methodology follows.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section id="value" class="section-value">
+    <div class="value-inner">
+      <p class="section-eyebrow">What I Do for Organizations</p>
+      <p class="value-lede">Doing great research and getting people to act on it are two different skills. Organizations bring me in for both.</p>
+      <div class="value-grid">
+        <div class="value-item">
+          <h3>Turn ambiguity into the right question</h3>
+          <p>I work at the front end of innovation, where the request is still forming. I start with the decision: what would we do differently based on what we learn? Then I prescribe the method that answers it, not the one that was asked for.</p>
+          <span class="proof">Tide evo · the installer panel</span>
+        </div>
+        <div class="value-item">
+          <h3>Connect the customer, product, and business</h3>
+          <p>The most useful insights rarely live in isolation. I pair the customer's job to be done with what the product can credibly deliver and what the business can sustain, and I bring engineers and scientists in early to test what's feasible.</p>
+          <span class="proof">Jobs-to-be-Done · segmentation · a chemist's eye for the proof point</span>
+        </div>
+        <div class="value-item">
+          <h3>Make research survive the room</h3>
+          <p>I lead with the implication, back it with evidence, and state the tradeoffs and caveats plainly, so leaders leave with a recommendation they can defend. And I bring the customer into the room as a whole person, not a data point.</p>
+          <span class="proof">Presented to a P&amp;G CEO and Amazon SVPs</span>
+        </div>
+        <div class="value-item">
+          <h3>Scale research without lowering the bar</h3>
+          <p>I build the standards, tools, and training that let teams run rigorous research on their own, using AI to speed up synthesis and widen access while a researcher still frames the questions and checks the work.</p>
+          <span class="proof">AI research operating system · synthetic customer panel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="cases" class="section-cases">
+    <div class="section-header">
+      <h2 class="section-title">Selected Work</h2>
+    </div>
+    <div class="cases">
+
+      <article class="case">
+        <div class="case-meta">
+          <span class="case-number">Case Study 01</span>
+          <span class="case-org">Amazon — Devices, Energy &amp; Sustainability</span>
+          <span class="case-years">2025–Present</span>
+        </div>
+        <h3 class="case-thesis">Scaling a career of research expertise into tools anyone can use.</h3>
+        <button class="case-toggle" onclick="toggleCase(this)" aria-expanded="false">
+          <i class="toggle-icon">+</i>&nbsp; Read case study
+        </button>
+        <div class="case-body">
+          <div class="case-section">
+            <span class="case-section-label">Situation</span>
+            <p>I was the head of research for a portfolio spanning multiple product teams and a growing base of scientists who sat outside the formal PMT structure but still needed research support. When the team contracted from three researchers to one, then slowly back to two, the gap between research demand and research capacity became impossible to close through traditional means. I had a backlog I could not work through. PMs were waiting. Scientists were waiting. And the knowledge sitting in my head after more than a decade of research practice had no way to reach the people who needed it.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Challenge</span>
+            <p>The problem was not just bandwidth. It was access. People needed research support at the moment they needed it, not when they could get on my calendar. They needed to be able to write a discussion guide, design a methodology, draft a concept for testing, or build a survey without waiting for me. And they needed to do it rigorously, not just quickly. The bar could not drop because I was not in the room.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Approach</span>
+            <p>I built an AI-powered research operating system, largely in a single week of focused building, designed to encode my research expertise into tools anyone on the team could use independently. The system includes:</p>
+            <ul>
+              <li>A discussion guide builder</li>
+              <li>A methodology planner</li>
+              <li>A concept writer for product concept testing</li>
+              <li>A quantitative survey writer</li>
+              <li>A UX writing agent</li>
+              <li>A research summary agent that translates findings into actionable, leadership-ready narratives</li>
+              <li>Synthetic personas built around the team's active projects</li>
+              <li>A repository chat interface where anyone can query existing research and insights on demand</li>
+            </ul>
+            <p>Every tool was built to maintain research rigor, not to replace the researcher's judgment, but to give non-researchers a structured, expert-informed starting point and to free researchers to focus on the work that requires human synthesis and strategic framing.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Outcome</span>
+            <p>The tools are used across the entire organization. Team members have used them to write documents that have traveled to SVP level, leadership-grade outputs produced independently, without a researcher in the loop. Scientists who sit outside the formal PMT structure now have a path to rigorous research support that doesn't depend on my calendar. The backlog that prompted the build has been absorbed into a self-service model that scales beyond what any individual researcher could provide.</p>
+          </div>
+          <div class="demonstrates-box">
+            <span class="case-section-label">What This Demonstrates</span>
+            <p>The best research leaders don't just do research. They build the infrastructure that makes great research possible at scale. I looked at a capacity problem and saw a systems problem, then solved it by encoding expertise into tools rather than asking for more headcount. The result is a research function that operates beyond the limits of one person, maintains a high bar for rigor, and puts decision-grade insight within reach of everyone who needs it.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <span class="case-number">Case Study 02</span>
+          <span class="case-org">Amazon — Devices, Energy &amp; Sustainability</span>
+          <span class="case-years">2022–2024</span>
+        </div>
+        <h3 class="case-thesis">When the installer is the journey.</h3>
+        <button class="case-toggle" onclick="toggleCase(this)" aria-expanded="false">
+          <i class="toggle-icon">+</i>&nbsp; Read case study
+        </button>
+        <div class="case-body">
+          <div class="case-section">
+            <span class="case-section-label">Situation</span>
+            <p>The product team was developing a hardware device that end users would purchase but professionals would install. That distinction mattered enormously: if the installation experience was confusing, time-consuming, or error-prone, installers would stop recommending the product, or stop recommending it altogether. The problem was that installers represent less than 1% of the general population. We had virtually no research on them, no existing relationship with them, and no established method for reaching them.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Challenge</span>
+            <p>Before we could design anything, we had to find these people. Not just any installers. The right ones. I defined three non-negotiable recruitment criteria: domain expertise in professional installation, geographic presence in the product's primary markets, and verbal expressiveness sufficient to generate rich qualitative data. All three had to be met. That combination made recruiting extraordinarily difficult.</p>
+            <p>The hardware and software teams were already building in parallel. Getting organizational attention for installer research, while development was actively underway, required advocacy.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Approach</span>
+            <p>I used Respondent.io to source candidates, layering a survey screener with a live screening interview before anyone entered the panel. Fifteen installers qualified. I conducted jobs-to-be-done interviews with ten to identify what installers are fundamentally trying to accomplish, not what they say they want, but the underlying jobs: install quickly enough to make the call worth the drive, trust that the product won't generate a callback, protect their professional reputation with their customers.</p>
+            <p>I ran a working session with the cross-functional team to translate those job statements into product requirements and specifications. Then, while development continued, I pushed for something the team hadn't planned for: live prototype testing with real installers in a research facility. I sourced a professional to build the physical setup needed to make the test valid. Five installers attempted to install the prototype from the instructions alone.</p>
+            <p>They could not do it.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Outcome</span>
+            <p>The prototype testing made the gap undeniable. When that data was combined with other sources at a critical portfolio decision point, leadership chose not to move forward with the product. The research gave them the evidence to make a hard call with confidence, early, before the cost of the mistake compounded.</p>
+            <p>The installer jobs-to-be-done findings did not go away with the product. They are actively informing current product development work. One panelist was retained as a paid consultant, continuing to close knowledge gaps the team could not close any other way.</p>
+          </div>
+          <div class="demonstrates-box">
+            <span class="case-section-label">What This Demonstrates</span>
+            <p>Journey research is not always about launch. Sometimes the most important journey you can map is the one that reveals you are not ready. I built access to an invisible, hard-to-reach stakeholder group from nothing, turned that access into decision-grade insight, advocated for the research when the team was skeptical, and delivered findings that protected the business from a costly mistake while generating knowledge that outlived the product itself.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <span class="case-number">Case Study 03</span>
+          <span class="case-org">Procter &amp; Gamble</span>
+          <span class="case-years">2016–2019</span>
+        </div>
+        <h3 class="case-thesis">Tide evo</h3>
+        <button class="case-toggle" onclick="toggleCase(this)" aria-expanded="false">
+          <i class="toggle-icon">+</i>&nbsp; Read case study
+        </button>
+        <div class="case-body">
+          <div class="case-section">
+            <span class="case-section-label">Situation</span>
+            <p>Tide evo entered P&amp;G's inaugural Entrepreneurial Division as a big bet on a new laundry format. The founding team's charge was to rebuild the proposition from the ground up and find the consumer truth that would make it commercially viable.</p>
+            <p>I joined as one of a three-person founding team — a deliberate small-team structure designed to move at startup speed inside one of the world's largest consumer goods companies. My role was voice of the customer. We had no existing proposition, no validated benefit space, and no proof that consumers would accept a fundamentally different format for a brand they'd trusted for decades.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Challenge</span>
+            <p>We needed to find the consumer truth that would make a technology-first proposition believable and commercially viable. The risk was real: a brand like Tide carries enormous consumer trust. A format change that felt unfamiliar or unproven could undermine that trust entirely. We had to find the exact language, proof point, and packaging that would make consumers say yes.</p>
+            <p>There was also a technical barrier hiding in plain sight. Consumers who'd never seen a dissolvable laundry format had one persistent, unspoken fear: will this actually work in my washer? That question had to be answered before anything else could land.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Approach</span>
+            <p>I led multi-round qualitative and quantitative research across Chicago, Austin, and Los Angeles. In the qualitative sessions, something unexpected surfaced: consumers didn't reach for cleaning language when they described what they wanted. They reached for natural language: words like authentic, fiber-like, nothing left behind. That became the strategic direction I named and brought forward.</p>
+            <p>My background as a chemist (I had spent years in P&amp;G's Technology Development division leading dissolution-method research) meant I recognized immediately that full product dissolution was not just a technical feature. It was the proof point that could break the "will this work in my washer" barrier. I advocated for making dissolution visible and central to the proposition.</p>
+            <p>From there, I designed and personally built A/B messaging tests using Unbounce landing pages to validate language. I led the Nielsen BASES study, selecting the packaging configuration and scent profile that gave leadership the commercial confidence to invest. Every element of the proposition, packaging, naming, and claims was approved before I left the team.</p>
+          </div>
+          <div class="case-section">
+            <span class="case-section-label">Outcome</span>
+            <p>Tide evo launched nationally in 2026, seven years after the foundational research was completed. The foundational research I led informed the proposition through to launch. The consumer truth held.</p>
+            <p>The proposition-cracking work on Tide evo led directly to being recruited to crack a new homecare category, where the same approach of finding the consumer truth first earned the Bold Innovator Award.</p>
+          </div>
+          <div class="demonstrates-box">
+            <span class="case-section-label">What This Demonstrates</span>
+            <p>Foundational consumer research, when done with rigor and translated with clarity, creates decisions that last. I brought a chemistry background into a consumer insights role and used it to identify a proof point the team hadn't seen. I named the strategic direction, built the validation architecture, and delivered research that informed the product through seven years of development to launch. That is what it means to do research that holds.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section id="brands" class="section-brands">
+    <div class="brands-inner">
+      <p class="section-eyebrow">Brands I've Touched</p>
+      <div class="brands-grid">
+        <div class="brand-item"><span class="brand-logo-text">Tide</span></div>
+        <div class="brand-item"><span class="brand-logo-text">Mr. Clean</span></div>
+        <div class="brand-item"><span class="brand-logo-text">Swiffer</span></div>
+        <div class="brand-item"><span class="brand-logo-text">Pantene</span></div>
+        <div class="brand-item"><span class="brand-logo-text">Always</span></div>
+        <div class="brand-item"><span class="brand-logo-text">9 Elements</span></div>
+        <div class="brand-item"><span class="brand-logo-text">Echo</span></div>
+        <div class="brand-item"><span class="brand-logo-text">Alexa</span></div>
+        <div class="brand-item"><span class="brand-logo-text">Eero</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards" class="section-awards">
+    <div class="awards-inner">
+      <p class="section-eyebrow">Awards &amp; Recognition</p>
+      <div class="awards-list">
+        <div class="award-item">
+          <span class="award-year">2022</span>
+          <div class="award-content">
+            <p class="award-title">Bold Innovator Award</p>
+            <p class="award-desc">Amazon — recognized for breakthrough consumer research work on a new homecare category.</p>
+          </div>
+        </div>
+        <div class="award-item">
+          <span class="award-year">2022+</span>
+          <div class="award-content">
+            <p class="award-title">Promoted to L7 — First Eligible Cycle</p>
+            <p class="award-desc">Amazon — consecutive top-tier L7 performance ratings.</p>
+          </div>
+        </div>
+        <div class="award-item">
+          <span class="award-year">2022</span>
+          <div class="award-content">
+            <p class="award-title">BEN Women Rising Star</p>
+            <p class="award-desc">Recognized for leadership contributions driving 98.6% and 97.8% NPS results as Director of Customer Metrics.</p>
+          </div>
+        </div>
+        <div class="award-item">
+          <span class="award-year">2017</span>
+          <div class="award-content">
+            <p class="award-title">TechnovAAtion Award</p>
+            <p class="award-desc">Procter &amp; Gamble — top 1% company-wide for Lean Startup mastery.</p>
+          </div>
+        </div>
+        <div class="award-item">
+          <span class="award-year">2016</span>
+          <div class="award-content">
+            <p class="award-title">CEO Award</p>
+            <p class="award-desc">Procter &amp; Gamble — top 3% of the global organization.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAKING -->
+  <section id="speaking" class="section-podcast">
+    <div class="podcast-inner">
+      <div class="podcast-text">
+        <p class="section-eyebrow">Speaking &amp; Thought Leadership</p>
+        <h2 class="podcast-title">Research That Survives the Room</h2>
+        <p class="podcast-desc"><strong style="color:#FFFFFF;font-weight:500;">Accelerant Research Virtual Insights Conference, November 2026.</strong> How to turn insights into something leadership will bet on, built on four habits: translate findings into business terms, hold every claim to the strength of its evidence, test the room's existing assumptions, and write reports that are ready for a decision.</p>
+        <h2 class="podcast-title" style="margin-top:2.5rem;">The Curiosity Current</h2>
+        <p class="podcast-desc"><strong style="color:#FFFFFF;font-weight:500;">Podcast guest, AYTM.</strong> The art and science of innovation, and why mixed methods drive better results.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    Louisea M. Hudson &nbsp;·&nbsp; louisea.hudson@gmail.com &nbsp;·&nbsp; 206.715.4685 &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/louisea-hudson-60610b111/" style="color:#C9A84C;text-decoration:none;">LinkedIn</a>
+  </footer>
+
+</div>
+
+<script>
+  const PASSWORD = 'HudsonResearch2026';
+
+  function checkPassword() {
+    const input = document.getElementById('pw-input').value;
+    const error = document.getElementById('gate-error');
+    if (input === PASSWORD) {
+      document.getElementById('gate').style.display = 'none';
+      const p = document.getElementById('portfolio');
+      p.style.display = 'block';
+      p.classList.add('visible');
+    } else {
+      error.classList.add('show');
+      document.getElementById('pw-input').value = '';
+      document.getElementById('pw-input').focus();
+      setTimeout(() => error.classList.remove('show'), 3000);
+    }
+  }
+
+  document.getElementById('pw-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPassword();
+  });
+
+  function toggleCase(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  }
+</script>
+</body>
+</html>
